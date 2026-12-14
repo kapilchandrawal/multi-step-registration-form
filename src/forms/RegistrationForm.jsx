@@ -3,14 +3,14 @@ const RegistrationForm = () => {
   // Tracks the current registration step (0: Personal, 1: Billing, 2: Legal)
   const [currentStep, setCurrentStep] = useState(0);
 
-  // Moves the user to the next registration step
+  // Moves to the next step without exceeding the final step
   const nextStep = () => {
-    setCurrentStep((prev) => prev + 1);
+    setCurrentStep((prev) => Math.min(prev + 1, 2));
   };
 
-  // Moves the user to the previous registration step
+  // Moves to the previous step without going below the first step
   const previousStep = () => {
-    setCurrentStep((prev) => prev - 1);
+    setCurrentStep((prev) => Math.max(prev - 1, 0));
   };
   return (
     <div className="min-h-screen bg-green-900 flex flex-col items-start text-gray-900 antialiased relative">
@@ -31,7 +31,7 @@ const RegistrationForm = () => {
       </div>
       <div className="max-w-xl w-full mt-24 mb-24 rounded-lg shadow-2xl bg-white mx-auto overflow-hidden z-10">
         <div className="px-16 py-10">
-          <form>
+          <form onSubmit={(e) => e.preventDefault()}>
             {/* Step 1: Personal Information */}
             {currentStep === 0 && (
               <section>
@@ -100,14 +100,39 @@ const RegistrationForm = () => {
                 </div>
               </section>
             )}
-            {/* Navigation button: moves to the next step or submits on the final step */}
-            <button
-              type={currentStep === 2 ? "submit" : "button"}
-              onClick={currentStep === 2 ? undefined : nextStep}
-              className="mt-6 bg-green-600 text-white rounded px-8 py-6 w-full"
-            >
-              {currentStep === 2 ? "Create Account" : "Next"}
-            </button>
+            {/* Navigation buttons: Previous, Next, and final submission */}
+            <div className="flex gap-4 mt-6">
+              {/* Previous button: disabled on the first step */}
+              <button
+                type="button"
+                onClick={previousStep}
+                disabled={currentStep === 0}
+                className="bg-gray-500 text-white rounded px-8 py-4 w-full disabled:bg-gray-300 disabled:cursor-not-allowed"
+              >
+                Previous
+              </button>
+
+              {/* Next button: visible until the final step */}
+              {currentStep < 2 && (
+                <button
+                  type="button"
+                  onClick={nextStep}
+                  className="bg-green-600 text-white rounded px-8 py-4 w-full"
+                >
+                  Next
+                </button>
+              )}
+
+              {/* Create Account button: visible only on the final step */}
+              {currentStep === 2 && (
+                <button
+                  type="submit"
+                  className="bg-green-600 text-white rounded px-8 py-4 w-full"
+                >
+                  Create Account
+                </button>
+              )}
+            </div>
           </form>
         </div>
       </div>

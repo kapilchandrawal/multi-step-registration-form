@@ -3,6 +3,14 @@ const RegistrationForm = () => {
   // Tracks the current registration step (0: Personal, 1: Billing, 2: Legal)
   const [currentStep, setCurrentStep] = useState(0);
 
+  // Stores all registration form data across steps
+  const [formData, setFormData] = useState({
+    username: "",
+    address: "",
+    toc: false,
+    pp: false,
+  });
+
   // Moves to the next step without exceeding the final step
   const nextStep = () => {
     setCurrentStep((prev) => Math.min(prev + 1, 2));
@@ -44,6 +52,13 @@ const RegistrationForm = () => {
                   id="username"
                   name="username"
                   className="text-input"
+                  value={formData.username}
+                  onChange={(e) =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      username: e.target.value,
+                    }))
+                  }
                 />
               </section>
             )}
@@ -60,6 +75,13 @@ const RegistrationForm = () => {
                   id="address"
                   name="address"
                   className="text-input"
+                  value={formData.address}
+                  onChange={(e) =>
+                    setFormData((prev) => ({
+                      ...prev,
+                      address: e.target.value,
+                    }))
+                  }
                 />
               </section>
             )}
@@ -72,31 +94,47 @@ const RegistrationForm = () => {
                 </h2>
                 <div className="block mt-6">
                   <input
+                    id="toc"
                     name="toc"
-                    className="p-3 text-green-600 rounded mr-3 border-2 border-gray-300 ring-0 focus:ring-0 focus:ring-offset-0 focus:border-0 cursor-pointer"
                     type="checkbox"
+                    checked={formData.toc}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        toc: e.target.checked,
+                      }))
+                    }
+                    className="p-3 text-green-600 rounded mr-3 border-2 border-gray-300 cursor-pointer"
                   />
-                  <span>
+                  <label htmlFor="toc">
                     I accept the{" "}
                     <a className="text-blue-400 underline" href="/">
                       Terms and Conditions
                     </a>
                     .
-                  </span>
+                  </label>
                 </div>
                 <div className="block mt-6">
                   <input
+                    id="pp"
                     name="pp"
-                    className="p-3 text-green-600 rounded mr-3 border-2 border-gray-300 ring-0 focus:ring-0 focus:ring-offset-0 focus:border-0 cursor-pointer"
                     type="checkbox"
+                    checked={formData.pp}
+                    onChange={(e) =>
+                      setFormData((prev) => ({
+                        ...prev,
+                        pp: e.target.checked,
+                      }))
+                    }
+                    className="p-3 text-green-600 rounded mr-3 border-2 border-gray-300 cursor-pointer"
                   />
-                  <span>
+                  <label htmlFor="pp">
                     I accept the{" "}
                     <a className="text-blue-400 underline" href="/">
                       Privacy Policy
                     </a>
                     .
-                  </span>
+                  </label>
                 </div>
               </section>
             )}

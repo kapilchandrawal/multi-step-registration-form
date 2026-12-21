@@ -1,25 +1,64 @@
 import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+
+// Defines validation rules for all three registration steps
+const registrationSchema = z.object({
+  username: z.string().trim().min(3, "Username must be at least 3 characters"),
+
+  address: z.string().trim().min(5, "Address must be at least 5 characters"),
+
+  toc: z.boolean().refine((value) => value === true, {
+    message: "You must accept the Terms and Conditions",
+  }),
+
+  pp: z.boolean().refine((value) => value === true, {
+    message: "You must accept the Privacy Policy",
+  }),
+});
+
 const RegistrationForm = () => {
   // Tracks the current registration step (0: Personal, 1: Billing, 2: Legal)
   const [currentStep, setCurrentStep] = useState(0);
 
-  // Stores all registration form data across steps
-  const [formData, setFormData] = useState({
-    username: "",
-    address: "",
-    toc: false,
-    pp: false,
+  // Connects React Hook Form with Zod validation
+  const {
+    register,
+    handleSubmit,
+    trigger,
+    formState: { errors },
+  } = useForm({
+    resolver: zodResolver(registrationSchema),
+    defaultValues: {
+      username: "",
+      address: "",
+      toc: false,
+      pp: false,
+    },
   });
 
-  // Moves to the next step without exceeding the final step
-  const nextStep = () => {
-    setCurrentStep((prev) => Math.min(prev + 1, 2));
+  // Validates the current step before allowing navigation
+  const nextStep = async () => {
+    const fields = [["username"], ["address"], ["toc", "pp"]];
+
+    const isStepValid = await trigger(fields[currentStep]);
+
+    if (isStepValid) {
+      setCurrentStep((prev) => Math.min(prev + 1, 2));
+    }
   };
 
   // Moves to the previous step without going below the first step
   const previousStep = () => {
     setCurrentStep((prev) => Math.max(prev - 1, 0));
   };
+
+  // Handles successful form submission
+  const onSubmit = (data) => {
+    console.log("Registration successful:", data);
+  };
+
   return (
     <div className="min-h-screen bg-green-900 flex flex-col items-start text-gray-900 antialiased relative">
       <div
@@ -39,7 +78,7 @@ const RegistrationForm = () => {
       </div>
       <div className="max-w-xl w-full mt-24 mb-24 rounded-lg shadow-2xl bg-white mx-auto overflow-hidden z-10">
         <div className="px-16 py-10">
-          <form onSubmit={(e) => e.preventDefault()}>
+          <form onSubmit={handleSubmit(onSubmit)}>
             {/* Step 1: Personal Information */}
             {currentStep === 0 && (
               <section>
@@ -50,16 +89,15 @@ const RegistrationForm = () => {
                 <input
                   type="text"
                   id="username"
-                  name="username"
                   className="text-input"
-                  value={formData.username}
-                  onChange={(e) =>
-                    setFormData((prev) => ({
-                      ...prev,
-                      username: e.target.value,
-                    }))
-                  }
+                  {...register("username")}
                 />
+                {/* Displays the username validation error */}
+                {errors.username && (
+                  <p className="text-red-500 text-sm mt-1">
+                    {errors.username.message}
+                  </p>
+                )}
               </section>
             )}
 
@@ -73,16 +111,16 @@ const RegistrationForm = () => {
                 <input
                   type="text"
                   id="address"
-                  name="address"
                   className="text-input"
-                  value={formData.address}
-                  onChange={(e) =>
-                    setFormData((prev) => ({
-                      ...prev,
-                      address: e.target.value,
-                    }))
-                  }
+                  {...register("address")}
                 />
+
+                {/* Displays the address validation error */}
+                {errors.address && (
+                  <p className="text-red-500 text-sm mt-1">
+                    {errors.address.message}
+                  </p>
+                )}
               </section>
             )}
 
@@ -95,16 +133,9 @@ const RegistrationForm = () => {
                 <div className="block mt-6">
                   <input
                     id="toc"
-                    name="toc"
                     type="checkbox"
-                    checked={formData.toc}
-                    onChange={(e) =>
-                      setFormData((prev) => ({
-                        ...prev,
-                        toc: e.target.checked,
-                      }))
-                    }
                     className="p-3 text-green-600 rounded mr-3 border-2 border-gray-300 cursor-pointer"
+                    {...register("toc")}
                   />
                   <label htmlFor="toc">
                     I accept the{" "}
@@ -113,20 +144,19 @@ const RegistrationForm = () => {
                     </a>
                     .
                   </label>
+                  {/* Displays the Terms and Conditions validation error */}
+                  {errors.toc && (
+                    <p className="text-red-500 text-sm mt-1">
+                      {errors.toc.message}
+                    </p>
+                  )}
                 </div>
                 <div className="block mt-6">
                   <input
                     id="pp"
-                    name="pp"
                     type="checkbox"
-                    checked={formData.pp}
-                    onChange={(e) =>
-                      setFormData((prev) => ({
-                        ...prev,
-                        pp: e.target.checked,
-                      }))
-                    }
                     className="p-3 text-green-600 rounded mr-3 border-2 border-gray-300 cursor-pointer"
+                    {...register("pp")}
                   />
                   <label htmlFor="pp">
                     I accept the{" "}
@@ -135,6 +165,12 @@ const RegistrationForm = () => {
                     </a>
                     .
                   </label>
+                  {/* Displays the Privacy Policy validation error */}
+                  {errors.pp && (
+                    <p className="text-red-500 text-sm mt-1">
+                      {errors.pp.message}
+                    </p>
+                  )}
                 </div>
               </section>
             )}

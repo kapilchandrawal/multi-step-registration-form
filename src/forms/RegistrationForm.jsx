@@ -30,6 +30,7 @@ const RegistrationForm = () => {
     formState: { errors },
   } = useForm({
     resolver: zodResolver(registrationSchema),
+    mode: "onChange",
     defaultValues: {
       username: "",
       address: "",
@@ -85,16 +86,36 @@ const RegistrationForm = () => {
                 <h2 className="font-semibold text-3xl mb-8">
                   Personal Information
                 </h2>
-                <label htmlFor="username">Username</label>
+                <label
+                  htmlFor="username"
+                  className="block text-sm font-medium text-gray-700 mb-2"
+                >
+                  Username
+                </label>
                 <input
                   type="text"
                   id="username"
-                  className="text-input"
+                  placeholder="Enter your username"
+                  autoComplete="username"
+                  aria-invalid={!!errors.username}
+                  aria-describedby={
+                    errors.username ? "username-error" : undefined
+                  }
+                  className={`w-full rounded-lg border px-4 py-3 outline-none transition duration-200
+                    ${
+                      errors.username
+                        ? "border-red-500 focus:ring-2 focus:ring-red-200"
+                        : "border-gray-300 focus:border-green-600 focus:ring-2 focus:ring-green-100"
+                    }`}
                   {...register("username")}
                 />
                 {/* Displays the username validation error */}
                 {errors.username && (
-                  <p className="text-red-500 text-sm mt-1">
+                  <p
+                    id="username-error"
+                    role="alert"
+                    className="text-red-500 text-sm mt-2"
+                  >
                     {errors.username.message}
                   </p>
                 )}
@@ -107,17 +128,37 @@ const RegistrationForm = () => {
                 <h2 className="font-semibold text-3xl mb-8">
                   Billing Information
                 </h2>
-                <label htmlFor="address">Address</label>
+                <label
+                  htmlFor="address"
+                  className="block text-sm font-medium text-gray-700 mb-2"
+                >
+                  Address
+                </label>
                 <input
                   type="text"
                   id="address"
-                  className="text-input"
+                  placeholder="Enter your billing address"
+                  autoComplete="street-address"
+                  aria-invalid={!!errors.address}
+                  aria-describedby={
+                    errors.address ? "address-error" : undefined
+                  }
+                  className={`w-full rounded-lg border px-4 py-3 outline-none transition duration-200
+                    ${
+                      errors.address
+                        ? "border-red-500 focus:ring-2 focus:ring-red-200"
+                        : "border-gray-300 focus:border-green-600 focus:ring-2 focus:ring-green-100"
+                    }`}
                   {...register("address")}
                 />
 
                 {/* Displays the address validation error */}
                 {errors.address && (
-                  <p className="text-red-500 text-sm mt-1">
+                  <p
+                    id="address-error"
+                    role="alert"
+                    className="text-red-500 text-sm mt-2"
+                  >
                     {errors.address.message}
                   </p>
                 )}
@@ -130,44 +171,74 @@ const RegistrationForm = () => {
                 <h2 className="font-semibold text-3xl mb-8">
                   Legal Information
                 </h2>
-                <div className="block mt-6">
-                  <input
-                    id="toc"
-                    type="checkbox"
-                    className="p-3 text-green-600 rounded mr-3 border-2 border-gray-300 cursor-pointer"
-                    {...register("toc")}
-                  />
-                  <label htmlFor="toc">
-                    I accept the{" "}
-                    <a className="text-blue-400 underline" href="/">
-                      Terms and Conditions
-                    </a>
-                    .
-                  </label>
+
+                {/* Terms and Conditions checkbox */}
+                <div className="mb-5">
+                  <div className="flex items-start gap-3">
+                    <input
+                      id="toc"
+                      type="checkbox"
+                      className="mt-1 h-5 w-5 accent-green-600 cursor-pointer"
+                      aria-invalid={!!errors.toc}
+                      aria-describedby={errors.toc ? "toc-error" : undefined}
+                      {...register("toc")}
+                    />
+
+                    <label
+                      htmlFor="toc"
+                      className="text-sm text-gray-700 cursor-pointer"
+                    >
+                      I accept the{" "}
+                      <a className="text-green-700 underline" href="/">
+                        Terms and Conditions
+                      </a>
+                      .
+                    </label>
+                  </div>
+
                   {/* Displays the Terms and Conditions validation error */}
                   {errors.toc && (
-                    <p className="text-red-500 text-sm mt-1">
+                    <p
+                      id="toc-error"
+                      role="alert"
+                      className="text-red-500 text-sm mt-2"
+                    >
                       {errors.toc.message}
                     </p>
                   )}
                 </div>
-                <div className="block mt-6">
-                  <input
-                    id="pp"
-                    type="checkbox"
-                    className="p-3 text-green-600 rounded mr-3 border-2 border-gray-300 cursor-pointer"
-                    {...register("pp")}
-                  />
-                  <label htmlFor="pp">
-                    I accept the{" "}
-                    <a className="text-blue-400 underline" href="/">
-                      Privacy Policy
-                    </a>
-                    .
-                  </label>
+
+                {/* Privacy Policy checkbox */}
+                <div className="mb-5">
+                  <div className="flex items-start gap-3">
+                    <input
+                      id="pp"
+                      type="checkbox"
+                      className="mt-1 h-5 w-5 accent-green-600 cursor-pointer"
+                      aria-invalid={!!errors.pp}
+                      aria-describedby={errors.pp ? "pp-error" : undefined}
+                      {...register("pp")}
+                    />
+
+                    <label
+                      htmlFor="pp"
+                      className="text-sm text-gray-700 cursor-pointer"
+                    >
+                      I accept the{" "}
+                      <a className="text-green-700 underline" href="/">
+                        Privacy Policy
+                      </a>
+                      .
+                    </label>
+                  </div>
+
                   {/* Displays the Privacy Policy validation error */}
                   {errors.pp && (
-                    <p className="text-red-500 text-sm mt-1">
+                    <p
+                      id="pp-error"
+                      role="alert"
+                      className="text-red-500 text-sm mt-2"
+                    >
                       {errors.pp.message}
                     </p>
                   )}

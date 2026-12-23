@@ -18,6 +18,9 @@ const registrationSchema = z.object({
   }),
 });
 
+// Defines the registration steps displayed in the progress indicator
+const steps = ["Personal", "Billing", "Legal"];
+
 const RegistrationForm = () => {
   // Tracks the current registration step (0: Personal, 1: Billing, 2: Legal)
   const [currentStep, setCurrentStep] = useState(0);
@@ -80,6 +83,52 @@ const RegistrationForm = () => {
       <div className="max-w-xl w-full mt-24 mb-24 rounded-lg shadow-2xl bg-white mx-auto overflow-hidden z-10">
         <div className="px-16 py-10">
           <form onSubmit={handleSubmit(onSubmit)}>
+            {/* Progress indicator: displays all registration steps */}
+            <div className="mb-10">
+              <div className="flex items-center">
+                {steps.map((step, index) => (
+                  <div
+                    key={step}
+                    className="flex items-center flex-1 last:flex-none"
+                  >
+                    {/* Step number */}
+                    <div className="flex flex-col items-center">
+                      <div
+                        className={`h-9 w-9 rounded-full flex items-center justify-center font-semibold text-sm
+                          ${
+                            index <= currentStep
+                              ? "bg-green-600 text-white"
+                              : "bg-gray-200 text-gray-500"
+                          }`}
+                      >
+                        {index + 1}
+                      </div>
+
+                      {/* Step name */}
+                      <span
+                        className={`mt-2 text-sm font-medium whitespace-nowrap ${
+                          index <= currentStep
+                            ? "text-green-700"
+                            : "text-gray-400"
+                        }`}
+                      >
+                        {step}
+                      </span>
+                    </div>
+
+                    {/* Connecting line between steps */}
+                    {index < steps.length - 1 && (
+                      <div
+                        className={`h-1 flex-1 mx-2 mb-6 rounded ${
+                          index < currentStep ? "bg-green-600" : "bg-gray-200"
+                        }`}
+                      />
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+
             {/* Step 1: Personal Information */}
             {currentStep === 0 && (
               <section>
@@ -252,7 +301,7 @@ const RegistrationForm = () => {
                 type="button"
                 onClick={previousStep}
                 disabled={currentStep === 0}
-                className="bg-gray-500 text-white rounded px-8 py-4 w-full disabled:bg-gray-300 disabled:cursor-not-allowed"
+                className="w-full rounded-lg bg-gray-200 px-8 py-3 font-medium text-gray-700 transition duration-200 hover:bg-gray-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Previous
               </button>
@@ -262,7 +311,7 @@ const RegistrationForm = () => {
                 <button
                   type="button"
                   onClick={nextStep}
-                  className="bg-green-600 text-white rounded px-8 py-4 w-full"
+                  className="w-full rounded-lg bg-green-600 px-8 py-3 font-medium text-white transition duration-200 hover:bg-green-700 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
                 >
                   Next
                 </button>
@@ -272,7 +321,7 @@ const RegistrationForm = () => {
               {currentStep === 2 && (
                 <button
                   type="submit"
-                  className="bg-green-600 text-white rounded px-8 py-4 w-full"
+                  className="w-full rounded-lg bg-green-600 px-8 py-3 font-medium text-white transition duration-200 hover:bg-green-700 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
                 >
                   Create Account
                 </button>

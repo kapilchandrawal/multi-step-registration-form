@@ -33,6 +33,7 @@ const RegistrationForm = () => {
     register,
     handleSubmit,
     trigger,
+    reset,
     formState: { errors },
   } = useForm({
     resolver: zodResolver(registrationSchema),
@@ -59,6 +60,13 @@ const RegistrationForm = () => {
   // Moves to the previous step without going below the first step
   const previousStep = () => {
     setCurrentStep((prev) => Math.max(prev - 1, 0));
+  };
+
+  // Resets the form and allows the user to register again
+  const restartRegistration = () => {
+    reset();
+    setCurrentStep(0);
+    setIsSubmitted(false);
   };
 
   // Handles successful form submission
@@ -351,6 +359,14 @@ const RegistrationForm = () => {
               <p className="mt-2 text-sm text-gray-500">
                 Thank you for joining the Club!
               </p>
+              {/* Allows the user to start a new registration */}
+              <button
+                type="button"
+                onClick={restartRegistration}
+                className="mt-8 rounded-lg bg-green-600 px-8 py-3 font-medium text-white transition duration-200 hover:bg-green-700 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
+              >
+                Register Another Account
+              </button>
             </div>
           )}
         </div>

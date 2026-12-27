@@ -76,7 +76,7 @@ const RegistrationForm = () => {
   };
 
   return (
-    <div className="min-h-screen bg-green-900 flex flex-col items-start text-gray-900 antialiased relative">
+    <div className="min-h-screen bg-green-900 flex flex-col items-center px-4 py-10 text-gray-900 antialiased relative">
       <div
         style={{
           clipPath: "polygon(0 0, 100% 0, 100% 80%, 0% 100%)",
@@ -84,30 +84,35 @@ const RegistrationForm = () => {
         }}
         className="absolute bg-green-800 inset-x-0 top-0"
       ></div>
-      <div className="mx-auto z-10 mt-34 text-center">
-        <h1 className="text-white text-5xl font-semibold">
+      <div className="mx-auto z-10 mt-10 sm:mt-16 text-center">
+        <h1 className="text-white text-3xl sm:text-4xl md:text-5xl font-semibold">
           Welcome to <span className="text-yellow-500">the Club</span>
         </h1>
         <p className="text-green-200 mt-2">
           Become a new member in 3 easy steps
         </p>
       </div>
-      <div className="max-w-xl w-full mt-24 mb-24 rounded-lg shadow-2xl bg-white mx-auto overflow-hidden z-10">
-        <div className="px-16 py-10">
+      <div className="w-full max-w-xl mt-10 mb-10 rounded-lg shadow-2xl bg-white mx-auto overflow-hidden z-10">
+        <div className="px-5 py-8 sm:px-8 sm:py-10 md:px-16">
           {!isSubmitted ? (
             <form onSubmit={handleSubmit(onSubmit)}>
-              {/* Progress indicator: displays all registration steps */}
-              <div className="mb-10">
+              {/* Accessible progress indicator for the registration steps */}
+              <div
+                className="mb-10"
+                role="group"
+                aria-label="Registration progress"
+              >
                 <div className="flex items-center">
                   {steps.map((step, index) => (
                     <div
                       key={step}
                       className="flex items-center flex-1 last:flex-none"
+                      aria-current={index === currentStep ? "step" : undefined}
                     >
                       {/* Step number */}
                       <div className="flex flex-col items-center">
                         <div
-                          className={`h-9 w-9 rounded-full flex items-center justify-center font-semibold text-sm
+                          className={`h-8 w-8 sm:h-9 sm:w-9 rounded-full flex items-center justify-center font-semibold text-sm
                           ${
                             index <= currentStep
                               ? "bg-green-600 text-white"
@@ -119,7 +124,7 @@ const RegistrationForm = () => {
 
                         {/* Step name */}
                         <span
-                          className={`mt-2 text-sm font-medium whitespace-nowrap ${
+                          className={`mt-2 text-xs sm:text-sm font-medium whitespace-nowrap ${
                             index <= currentStep
                               ? "text-green-700"
                               : "text-gray-400"
@@ -132,7 +137,7 @@ const RegistrationForm = () => {
                       {/* Connecting line between steps */}
                       {index < steps.length - 1 && (
                         <div
-                          className={`h-1 flex-1 mx-2 mb-6 rounded ${
+                          className={`h-1 flex-1 mx-1 sm:mx-2 mb-6 rounded ${
                             index < currentStep ? "bg-green-600" : "bg-gray-200"
                           }`}
                         />
@@ -314,7 +319,7 @@ const RegistrationForm = () => {
                   type="button"
                   onClick={previousStep}
                   disabled={currentStep === 0}
-                  className="w-full rounded-lg bg-gray-200 px-8 py-3 font-medium text-gray-700 transition duration-200 hover:bg-gray-300 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="w-full rounded-lg bg-gray-200 px-8 py-3 font-medium text-gray-700 transition duration-200 hover:bg-gray-300 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Previous
                 </button>
@@ -342,8 +347,8 @@ const RegistrationForm = () => {
               </div>
             </form>
           ) : (
-            // Displays after successful registration
-            <div className="py-10 text-center">
+            // Announces successful registration to screen readers
+            <div className="py-10 text-center" role="status">
               <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-green-100">
                 <span className="text-4xl text-green-600">✓</span>
               </div>

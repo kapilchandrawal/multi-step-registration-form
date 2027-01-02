@@ -76,24 +76,40 @@ const RegistrationForm = () => {
   };
 
   return (
-    <div className="min-h-screen bg-green-900 flex flex-col items-center px-4 py-10 text-gray-900 antialiased relative">
+    <div className="min-h-screen bg-indigo-950 flex flex-col items-center px-4 py-6 sm:py-8 text-slate-900 antialiased relative">
       <div
         style={{
           clipPath: "polygon(0 0, 100% 0, 100% 80%, 0% 100%)",
           height: "34rem",
         }}
-        className="absolute bg-green-800 inset-x-0 top-0"
+        className="absolute bg-indigo-900 inset-x-0 top-0"
       ></div>
-      <div className="mx-auto z-10 mt-10 sm:mt-16 text-center">
-        <h1 className="text-white text-3xl sm:text-4xl md:text-5xl font-semibold">
-          Welcome to <span className="text-yellow-500">the Club</span>
+      <div className="mx-auto z-10 mt-4 sm:mt-6 text-center px-2">
+        <p className="mb-4 inline-flex items-center rounded-full border border-indigo-300/30 bg-indigo-800/50 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-indigo-200">
+          Membership Registration
+        </p>
+
+        <h1 className="text-white text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight">
+          A better experience <br className="sm:hidden" />
+          starts <span className="text-indigo-300">here.</span>
         </h1>
-        <p className="text-green-200 mt-2">
-          Become a new member in 3 easy steps
+
+        <p className="text-indigo-200 mt-4 text-sm sm:text-base max-w-md mx-auto leading-relaxed">
+          Join the Club in three simple steps. Complete your details and get
+          started.
         </p>
       </div>
-      <div className="w-full max-w-xl mt-10 mb-10 rounded-lg shadow-2xl bg-white mx-auto overflow-hidden z-10">
-        <div className="px-5 py-8 sm:px-8 sm:py-10 md:px-16">
+      <div className="w-full max-w-xl mt-6 mb-4 rounded-2xl border border-indigo-100 shadow-2xl shadow-indigo-950/20 bg-white mx-auto overflow-hidden z-10">
+        <div className="px-5 py-6 sm:px-8 sm:py-10 md:px-12">
+          {/* Registration card heading */}
+          <div className="mb-7">
+            <p className="text-xs font-semibold uppercase tracking-widest text-indigo-600">
+              Your Registration
+            </p>
+            <p className="mt-1 text-sm text-slate-500">
+              Follow the steps below to complete your membership.
+            </p>
+          </div>
           {!isSubmitted ? (
             <form onSubmit={handleSubmit(onSubmit)}>
               {/* Accessible progress indicator for the registration steps */}
@@ -115,8 +131,8 @@ const RegistrationForm = () => {
                           className={`h-8 w-8 sm:h-9 sm:w-9 rounded-full flex items-center justify-center font-semibold text-sm
                           ${
                             index <= currentStep
-                              ? "bg-green-600 text-white"
-                              : "bg-gray-200 text-gray-500"
+                              ? "bg-indigo-600 text-white"
+                              : "bg-slate-200 text-slate-500"
                           }`}
                         >
                           {index + 1}
@@ -126,8 +142,8 @@ const RegistrationForm = () => {
                         <span
                           className={`mt-2 text-xs sm:text-sm font-medium whitespace-nowrap ${
                             index <= currentStep
-                              ? "text-green-700"
-                              : "text-gray-400"
+                              ? "text-indigo-700"
+                              : "text-slate-400"
                           }`}
                         >
                           {step}
@@ -138,7 +154,9 @@ const RegistrationForm = () => {
                       {index < steps.length - 1 && (
                         <div
                           className={`h-1 flex-1 mx-1 sm:mx-2 mb-6 rounded ${
-                            index < currentStep ? "bg-green-600" : "bg-gray-200"
+                            index < currentStep
+                              ? "bg-indigo-500"
+                              : "bg-slate-200"
                           }`}
                         />
                       )}
@@ -146,6 +164,7 @@ const RegistrationForm = () => {
                   ))}
                 </div>
               </div>
+              <div className="mb-8 h-px w-full bg-indigo-100" />
 
               {/* Step 1: Personal Information */}
               {currentStep === 0 && (
@@ -153,6 +172,9 @@ const RegistrationForm = () => {
                   <h2 className="font-semibold text-3xl mb-8">
                     Personal Information
                   </h2>
+                  <p className="text-sm text-slate-500 -mt-5 mb-7">
+                    Tell us a little about yourself to get started.
+                  </p>
                   <label
                     htmlFor="username"
                     className="block text-sm font-medium text-gray-700 mb-2"
@@ -172,7 +194,7 @@ const RegistrationForm = () => {
                     ${
                       errors.username
                         ? "border-red-500 focus:ring-2 focus:ring-red-200"
-                        : "border-gray-300 focus:border-green-600 focus:ring-2 focus:ring-green-100"
+                        : "border-slate-300 bg-white text-slate-800 placeholder:text-slate-400 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100"
                     }`}
                     {...register("username")}
                   />
@@ -195,6 +217,9 @@ const RegistrationForm = () => {
                   <h2 className="font-semibold text-3xl mb-8">
                     Billing Information
                   </h2>
+                  <p className="text-sm text-slate-500 -mt-5 mb-7">
+                    Provide your billing address for registration details.
+                  </p>
                   <label
                     htmlFor="address"
                     className="block text-sm font-medium text-gray-700 mb-2"
@@ -214,7 +239,7 @@ const RegistrationForm = () => {
                     ${
                       errors.address
                         ? "border-red-500 focus:ring-2 focus:ring-red-200"
-                        : "border-gray-300 focus:border-green-600 focus:ring-2 focus:ring-green-100"
+                        : "border-slate-300 bg-white text-slate-800 placeholder:text-slate-400 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-100"
                     }`}
                     {...register("address")}
                   />
@@ -238,6 +263,10 @@ const RegistrationForm = () => {
                   <h2 className="font-semibold text-3xl mb-8">
                     Legal Information
                   </h2>
+                  <p className="text-sm text-slate-500 -mt-5 mb-7">
+                    Review and accept our policies before completing
+                    registration.
+                  </p>
 
                   {/* Terms and Conditions checkbox */}
                   <div className="mb-5">
@@ -245,7 +274,7 @@ const RegistrationForm = () => {
                       <input
                         id="toc"
                         type="checkbox"
-                        className="mt-1 h-5 w-5 accent-green-600 cursor-pointer"
+                        className="mt-1 h-5 w-5 accent-indigo-600 cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 rounded"
                         aria-invalid={!!errors.toc}
                         aria-describedby={errors.toc ? "toc-error" : undefined}
                         {...register("toc")}
@@ -256,7 +285,7 @@ const RegistrationForm = () => {
                         className="text-sm text-gray-700 cursor-pointer"
                       >
                         I accept the{" "}
-                        <a className="text-green-700 underline" href="/">
+                        <a className="text-indigo-700 underline" href="/">
                           Terms and Conditions
                         </a>
                         .
@@ -281,7 +310,7 @@ const RegistrationForm = () => {
                       <input
                         id="pp"
                         type="checkbox"
-                        className="mt-1 h-5 w-5 accent-green-600 cursor-pointer"
+                        className="mt-1 h-5 w-5 accent-indigo-600 cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 rounded"
                         aria-invalid={!!errors.pp}
                         aria-describedby={errors.pp ? "pp-error" : undefined}
                         {...register("pp")}
@@ -292,7 +321,7 @@ const RegistrationForm = () => {
                         className="text-sm text-gray-700 cursor-pointer"
                       >
                         I accept the{" "}
-                        <a className="text-green-700 underline" href="/">
+                        <a className="text-indigo-700 underline" href="/">
                           Privacy Policy
                         </a>
                         .
@@ -319,7 +348,7 @@ const RegistrationForm = () => {
                   type="button"
                   onClick={previousStep}
                   disabled={currentStep === 0}
-                  className="w-full rounded-lg bg-gray-200 px-8 py-3 font-medium text-gray-700 transition duration-200 hover:bg-gray-300 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="w-full rounded-lg bg-slate-100 px-8 py-3 font-medium text-slate-700 transition duration-200 hover:bg-slate-200 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Previous
                 </button>
@@ -329,7 +358,7 @@ const RegistrationForm = () => {
                   <button
                     type="button"
                     onClick={nextStep}
-                    className="w-full rounded-lg bg-green-600 px-8 py-3 font-medium text-white transition duration-200 hover:bg-green-700 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
+                    className="w-full rounded-lg bg-indigo-600 px-8 py-3 font-medium text-white transition duration-200 hover:bg-indigo-700 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
                   >
                     Next
                   </button>
@@ -339,7 +368,7 @@ const RegistrationForm = () => {
                 {currentStep === 2 && (
                   <button
                     type="submit"
-                    className="w-full rounded-lg bg-green-600 px-8 py-3 font-medium text-white transition duration-200 hover:bg-green-700 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
+                    className="w-full rounded-lg bg-indigo-600 px-8 py-3 font-medium text-white transition duration-200 hover:bg-indigo-700 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
                   >
                     Create Account
                   </button>
@@ -349,32 +378,39 @@ const RegistrationForm = () => {
           ) : (
             // Announces successful registration to screen readers
             <div className="py-10 text-center" role="status">
-              <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-green-100">
-                <span className="text-4xl text-green-600">✓</span>
+              <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-full bg-indigo-100">
+                <span className="text-4xl text-indigo-700">✓</span>
               </div>
 
-              <h2 className="mb-3 text-3xl font-semibold text-gray-800">
+              <h2 className="mb-3 text-3xl font-semibold text-indigo-950">
                 Registration Successful!
               </h2>
 
-              <p className="text-gray-600">
-                Your account has been created successfully.
+              <p className="text-slate-600">
+                Your registration details have been submitted successfully.
               </p>
 
-              <p className="mt-2 text-sm text-gray-500">
+              <p className="mt-2 text-sm text-indigo-500">
                 Thank you for joining the Club!
               </p>
               {/* Allows the user to start a new registration */}
               <button
                 type="button"
                 onClick={restartRegistration}
-                className="mt-8 rounded-lg bg-green-600 px-8 py-3 font-medium text-white transition duration-200 hover:bg-green-700 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2"
+                className="mt-8 rounded-lg bg-indigo-600 px-8 py-3 font-medium text-white transition duration-200 hover:bg-indigo-700 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
               >
                 Register Another Account
               </button>
             </div>
           )}
         </div>
+      </div>
+      {/* Demo information footer */}
+      <div className="z-10 mb-2 text-center px-4">
+        <p className="text-xs text-indigo-200">Registration Demo</p>
+        <p className="mt-1 text-xs text-indigo-300/70">
+          No account is created or stored. This is a frontend demonstration.
+        </p>
       </div>
     </div>
   );
